@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b4eu7ihtdpig4"]
+
+[ext_resource type="FontFile" uid="uid://cg8vr3b73tggs" path="res://Assets/Fonts/Chillax-Medium.otf" id="1_cevek"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1208208996]
+
+[node name="LabelScore" type="Label" parent="." unique_id=588691845]
+unique_name_in_owner = true
+offset_left = 27.0
+offset_top = 25.0
+offset_right = 268.0
+offset_bottom = 91.0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 50
+text = "Score: 123"
+
+[node name="LabelLives" type="Label" parent="." unique_id=282119580]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -183.0
+offset_top = 30.0
+offset_right = -25.0
+offset_bottom = 96.0
+grow_horizontal = 0
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 50
+text = "Vies: 3"
+
+[node name="ButtonStart" type="Button" parent="." unique_id=1338429209]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.5
+offset_top = -50.5
+offset_right = 91.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 70
+text = "Start"
