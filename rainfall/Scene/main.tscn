@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://cp10gd6c6bd0m"]
 
+[ext_resource type="Texture2D" uid="uid://cv5c2kfvtukto" path="res://Assets/Textures/Background_deep_ocean.png" id="1_f6udf"]
+
 [node name="Main" type="Node" unique_id=1177936137]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1172798349]
+position = Vector2(-71, -83)
+scale = Vector2(0.5368207, 0.5368207)
+texture = ExtResource("1_f6udf")
+centered = false
