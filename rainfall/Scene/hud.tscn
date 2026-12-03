@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b4eu7ihtdpig4"]
 
+[ext_resource type="Script" uid="uid://vutaliuw6i4w" path="res://Scripts/hud.gd" id="1_3quw2"]
 [ext_resource type="FontFile" uid="uid://cg8vr3b73tggs" path="res://Assets/Fonts/Chillax-Medium.otf" id="1_cevek"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1208208996]
+script = ExtResource("1_3quw2")
 
 [node name="LabelScore" type="Label" parent="." unique_id=588691845]
 unique_name_in_owner = true
