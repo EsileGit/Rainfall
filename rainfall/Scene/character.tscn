@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cv08ekt2nau2m"]
+
+[ext_resource type="Texture2D" uid="uid://db4wm1jmpyuwx" path="res://Assets/Textures/UmbrellaGuy.png" id="1_snjih"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_snjih"]
+radius = 83.15047
+
+[node name="Character" type="Area2D" unique_id=406016467]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=138415594]
+shape = SubResource("CircleShape2D_snjih")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1852292667]
+position = Vector2(0, -1.9999999)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_snjih")
