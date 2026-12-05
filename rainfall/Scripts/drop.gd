@@ -12,8 +12,7 @@ signal add_drop_points(score: int)
 	
 ## Functions
 func _physics_process(delta: float) -> void:
-	# La goutte tombe
-	position.y += delta * speed
+	move_drop(delta)
 
 
 func on_being_catched(instanceID: int):
@@ -32,3 +31,6 @@ func on_being_catched(instanceID: int):
 	await audio_stream_player_2d.finished
 	
 	queue_free()
+	
+func move_drop(delta: float):
+	position.y += delta * speed

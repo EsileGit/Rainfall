@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ccypym801cvd2"]
+
+[ext_resource type="PackedScene" uid="uid://bxe0cunt2sn0d" path="res://Scene/drop.tscn" id="1_pqg27"]
+[ext_resource type="Script" uid="uid://dxh0f43m063v8" path="res://Scripts/drop_diagonal.gd" id="2_ixbjc"]
+[ext_resource type="Texture2D" uid="uid://caht7ws5yyi0e" path="res://Assets/Textures/RainDrop_Till.png" id="3_y0v80"]
+
+[node name="Drop" unique_id=1732924041 instance=ExtResource("1_pqg27")]
+script = ExtResource("2_ixbjc")
+spread_angle = 24.0
+speed = 300.0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1540742607]
+texture = ExtResource("3_y0v80")

@@ -6,7 +6,7 @@ class_name DropSpawner
 
 ## A drop spawner is in charge of spawning Drops every x seconds
 ## Parameters
-@export var scene_to_spawn: PackedScene
+@export var scenes_to_spawn: Array[PackedScene]
 @export var margin_drop: float = 30.0
 
 ## Signal 
@@ -14,10 +14,14 @@ signal on_drop_created(new_drop: Drop)
 
 
 func _on_spawn_timer_timeout() -> void:
-	spawn_one_drop()
+	if (scenes_to_spawn.is_empty()):
+		print("Attention, t'as oublié de renseigner la data dans le spawner!!!")
+		return
+		
+	spawn_one_drop(scenes_to_spawn.pick_random())
 	pass # Replace with function body.
 
-func spawn_one_drop():
+func spawn_one_drop(scene_to_spawn: PackedScene):
 	var new_drop: Node2D = scene_to_spawn.instantiate()
 	
 	var screen: Rect2 = get_viewport_rect()
