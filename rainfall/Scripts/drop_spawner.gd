@@ -22,7 +22,12 @@ func _on_spawn_timer_timeout() -> void:
 	pass # Replace with function body.
 
 func spawn_one_drop(scene_to_spawn: PackedScene):
-	var new_drop: Node2D = scene_to_spawn.instantiate()
+	var new_drop: Drop = scene_to_spawn.instantiate() as Drop
+	if (not new_drop):
+		print("Le type de scene n'est pas correct")
+		return
+	
+	new_drop.speed = randf_range(200.0, 400.0)
 	
 	var screen: Rect2 = get_viewport_rect()
 	

@@ -7,6 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bxe0cunt2sn0d" path="res://Scene/drop.tscn" id="5_3amdw"]
 [ext_resource type="Script" uid="uid://dhaahyv1fmart" path="res://Scripts/drop_spawner.gd" id="6_1xcnr"]
 [ext_resource type="PackedScene" uid="uid://ccypym801cvd2" path="res://Scene/drop_diagonal.tscn" id="7_ow1sv"]
+[ext_resource type="Script" uid="uid://br45wb5tiabxf" path="res://Scripts/death_zone.gd" id="8_75buv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(2511, 63)
 
 [node name="Main" type="Node" unique_id=1177936137]
 script = ExtResource("1_r34rm")
@@ -34,4 +38,14 @@ scenes_to_spawn = Array[PackedScene]([ExtResource("5_3amdw"), ExtResource("7_ow1
 [node name="SpawnTimer" type="Timer" parent="DropSpawner" unique_id=2069451447]
 wait_time = 0.1
 
+[node name="DeathZone" type="Area2D" parent="." unique_id=1104421253]
+unique_name_in_owner = true
+position = Vector2(-413, 879)
+script = ExtResource("8_75buv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=139302084]
+position = Vector2(1245.5, 21.5)
+shape = SubResource("RectangleShape2D_g4v7s")
+
 [connection signal="timeout" from="DropSpawner/SpawnTimer" to="DropSpawner" method="_on_spawn_timer_timeout"]
+[connection signal="area_entered" from="DeathZone" to="DeathZone" method="_on_area_entered"]
