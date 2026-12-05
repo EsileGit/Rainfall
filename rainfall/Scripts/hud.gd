@@ -5,6 +5,7 @@ class_name HUD
 @onready var label_score: Label = %LabelScore
 @onready var label_lives: Label = %LabelLives
 @onready var button_start: Button = %ButtonStart
+@onready var game_over_audio: AudioStreamPlayer = $GameOverAudio
 
 signal request_start_game
 
@@ -19,3 +20,8 @@ func update_score(new_score: int):
 func on_start_button_pressed():
 	button_start.visible = false
 	request_start_game.emit()
+
+func on_game_over():
+	button_start.text = "Restart"
+	button_start.visible = true
+	game_over_audio.play()

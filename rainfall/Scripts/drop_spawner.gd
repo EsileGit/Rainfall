@@ -40,3 +40,15 @@ func spawn_one_drop(scene_to_spawn: PackedScene):
 
 func start_spawning():
 	spawn_timer.start()
+
+func stop_timer():
+	spawn_timer.stop()
+	
+func clear_drops():
+	for child in get_children():
+		if (child is Drop):
+			child.queue_free()
+
+func clear_and_stop():
+	clear_drops()
+	stop_timer()

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vutaliuw6i4w" path="res://Scripts/hud.gd" id="1_3quw2"]
 [ext_resource type="FontFile" uid="uid://cg8vr3b73tggs" path="res://Assets/Fonts/Chillax-Medium.otf" id="1_cevek"]
+[ext_resource type="AudioStream" uid="uid://cjjew23bx6hr0" path="res://Assets/Sound/close_003.ogg" id="3_fmoiy"]
 
 [node name="HUD" type="CanvasLayer" unique_id=1208208996]
 script = ExtResource("1_3quw2")
@@ -48,3 +49,6 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_cevek")
 theme_override_font_sizes/font_size = 70
 text = "Start"
+
+[node name="GameOverAudio" type="AudioStreamPlayer" parent="." unique_id=1765441312]
+stream = ExtResource("3_fmoiy")
