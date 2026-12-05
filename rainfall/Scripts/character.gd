@@ -12,16 +12,19 @@ class_name Character
 ## Signal
 signal on_collision_entered(instanceID: int)
 
+
+## Functions
 func _ready() -> void:
+	# Connection du signal qui détecte la collision avec "quelque chose"
 	area_entered.connect(on_collision_with_something)
 	
 
 func on_collision_with_something(area: Area2D):
-	print("Je collide avec ", area)
+	# Quand on a collisionné, on émet un signal avec l'instance ID de ce avec quoi on a collisionné
 	on_collision_entered.emit(area.get_instance_id())
 	
 func _physics_process(delta: float) -> void:
-	
+	# Le personnage bouge de droite et de gauche
 	var direction: float = 0.0
 	if (Input.is_action_pressed("ui_left")):
 		direction += -1.0
@@ -32,8 +35,10 @@ func _physics_process(delta: float) -> void:
 	
 	var screen: Rect2 = get_viewport_rect()
 	
+	# Le personnage ne peut pas sortir de l'écran
 	position.x = clampf(position.x, screen.position.x + margin, screen.end.x - margin)
 	
+	# Le sprite s'oriente par rapport à sa direction
 	if (not is_zero_approx(direction)):
 		sprite_2d.flip_h = (direction < 0)
 		

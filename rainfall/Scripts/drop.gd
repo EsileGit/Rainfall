@@ -7,23 +7,28 @@ class_name Drop
 @export var speed: float = 200.0
 @export var score: int = 10
 
+## Signal
 signal add_drop_points(score: int)
 	
+## Functions
 func _physics_process(delta: float) -> void:
+	# La goutte tombe
 	position.y += delta * speed
-	
+
+
 func on_being_catched(instanceID: int):
-	print("Est-ce moi qui suis attrapée ?")
+	# On vérifie si la goutte qui est à l'origine de la collision est bien NOUS
 	if (get_instance_id() != instanceID):
 		return
-	print("C'est bien moi")
 		
+	# Oui c'est bien nous, on peut réagir.		
 	audio_stream_player_2d.play()
 	add_drop_points.emit(score)
 	
 	set_physics_process(false)
 	visible = false
 
+	# On attend que le AudioStreamPlayer ait fini de jouer son son (...)
 	await audio_stream_player_2d.finished
 	
 	queue_free()
