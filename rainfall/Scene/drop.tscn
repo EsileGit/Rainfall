@@ -7,7 +7,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 59.03389
 
-[node name="Area2D" type="Area2D" unique_id=1732924041]
+[node name="Drop" type="Area2D" unique_id=1732924041]
 script = ExtResource("1_wri3y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=829112593]

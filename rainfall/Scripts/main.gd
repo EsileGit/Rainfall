@@ -5,6 +5,7 @@ extends Node
 ## Scene elements
 @onready var hud: HUD = %HUD
 @onready var character: Character = %Character
+@onready var drop_spawner: DropSpawner = $DropSpawner
 
 ## Runtime
 var score:int = 0:
@@ -17,19 +18,20 @@ signal points_updated(new_points)
 
 
 ## Functions
-func _ready() -> void:
-	# On parcourt tous les enfants de la scène pour connecter les signaux 
-	# vers et depuis les gouttes
-	for child in get_children():
-		if (child is Drop):
-			child.add_drop_points.connect(add_points)
-			character.on_collision_entered.connect(child.on_being_catched)
-	
+func _ready() -> void:	
 	# Mettre à jour le HUD
 	update_hud()
 	
+	connect_callbacks()
+	
+	
+func connect_callbacks():
 	# Connecter le HUD au signal
 	points_updated.connect(hud.update_score)
+	
+	drop_spawner.on_drop_created.connect(init_drop)
+	
+	
 	
 func add_points(points_to_add: int):
 	# Le HUD devra se mettre à jour
@@ -37,3 +39,7 @@ func add_points(points_to_add: int):
 	
 func update_hud():
 	hud.update_score(score)
+
+func init_drop(drop_to_init: Drop):
+	drop_to_init.add_drop_points.connect(add_points)
+	character.on_collision_entered.connect(drop_to_init.on_being_catched)

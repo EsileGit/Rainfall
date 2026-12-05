@@ -25,22 +25,13 @@ position = Vector2(814, 817)
 speed = 400.0
 margin = 100.0
 
-[node name="GoutteLente" parent="." unique_id=1732924041 instance=ExtResource("5_3amdw")]
-position = Vector2(504, 109)
-speed = 100.0
-score = 2000
-
-[node name="GouttedeDroite" parent="." unique_id=1568085809 instance=ExtResource("5_3amdw")]
-position = Vector2(1036, 226)
-
-[node name="Area2D3" parent="." unique_id=27123072 instance=ExtResource("5_3amdw")]
-position = Vector2(532, 400)
-
 [node name="DropSpawner" type="Marker2D" parent="." unique_id=738273528]
-position = Vector2(859, 85)
+position = Vector2(836, -107)
 script = ExtResource("6_1xcnr")
 scene_to_spawn = ExtResource("5_3amdw")
 
 [node name="SpawnTimer" type="Timer" parent="DropSpawner" unique_id=2069451447]
+wait_time = 0.1
+autostart = true
 
 [connection signal="timeout" from="DropSpawner/SpawnTimer" to="DropSpawner" method="_on_spawn_timer_timeout"]
