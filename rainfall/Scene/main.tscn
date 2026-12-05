@@ -32,6 +32,5 @@ scene_to_spawn = ExtResource("5_3amdw")
 
 [node name="SpawnTimer" type="Timer" parent="DropSpawner" unique_id=2069451447]
 wait_time = 0.1
-autostart = true
 
 [connection signal="timeout" from="DropSpawner/SpawnTimer" to="DropSpawner" method="_on_spawn_timer_timeout"]

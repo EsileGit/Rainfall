@@ -28,10 +28,13 @@ func _ready() -> void:
 func connect_callbacks():
 	# Connecter le HUD au signal
 	points_updated.connect(hud.update_score)
+	hud.request_start_game.connect(start_game)
 	
 	drop_spawner.on_drop_created.connect(init_drop)
 	
-	
+
+func start_game():
+	drop_spawner.start_spawning()
 	
 func add_points(points_to_add: int):
 	# Le HUD devra se mettre à jour

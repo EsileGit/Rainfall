@@ -1,6 +1,8 @@
 extends Marker2D
 class_name DropSpawner
 
+@onready var spawn_timer: Timer = $SpawnTimer
+
 
 ## A drop spawner is in charge of spawning Drops every x seconds
 ## Parameters
@@ -26,3 +28,6 @@ func spawn_one_drop():
 	new_drop.global_position.x = randf_range(screen.position.x + margin_drop, screen.end.x - margin_drop)
 	
 	on_drop_created.emit(new_drop)
+
+func start_spawning():
+	spawn_timer.start()
