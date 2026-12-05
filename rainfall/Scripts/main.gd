@@ -7,8 +7,11 @@ extends Node
 @onready var character: Character = %Character
 
 ## Runtime
-var score:int = 0
-
+var score:int = 0:
+	set(value):
+		score = value
+		update_hud()
+		
 ## Functions
 func _ready() -> void:
 	# On parcourt tous les enfants de la scène pour connecter les signaux 
@@ -24,9 +27,7 @@ func _ready() -> void:
 	
 func add_points(points_to_add: int):
 	# Le HUD devra se mettre à jour
-	print("Je dois ajouter %d points" %points_to_add)
 	score += points_to_add
-	update_hud()
 	
 func update_hud():
 	hud.update_score(score)
