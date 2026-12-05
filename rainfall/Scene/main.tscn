@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cv5c2kfvtukto" path="res://Assets/Textures/Background_deep_ocean.png" id="1_f6udf"]
 [ext_resource type="Script" uid="uid://cs3uy62d013r7" path="res://Scripts/main.gd" id="1_r34rm"]
-[ext_resource type="Texture2D" uid="uid://db4wm1jmpyuwx" path="res://Assets/Textures/UmbrellaGuy.png" id="2_sblpm"]
 [ext_resource type="PackedScene" uid="uid://b4eu7ihtdpig4" path="res://Scene/hud.tscn" id="4_2wwxx"]
+[ext_resource type="PackedScene" uid="uid://cv08ekt2nau2m" path="res://Scene/character.tscn" id="4_3amdw"]
 
 [node name="Main" type="Node" unique_id=1177936137]
 script = ExtResource("1_r34rm")
@@ -14,9 +14,9 @@ scale = Vector2(0.5368207, 0.5368207)
 texture = ExtResource("1_f6udf")
 centered = false
 
-[node name="UmbrellaGuy" type="Sprite2D" parent="." unique_id=2017344622]
-position = Vector2(901, 855)
-texture = ExtResource("2_sblpm")
-
 [node name="HUD" parent="." unique_id=1208208996 instance=ExtResource("4_2wwxx")]
 unique_name_in_owner = true
+
+[node name="Character" parent="." unique_id=406016467 instance=ExtResource("4_3amdw")]
+position = Vector2(814, 817)
+speed = 400.0
