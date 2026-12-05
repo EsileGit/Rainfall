@@ -9,10 +9,17 @@ class_name Character
 @export var margin: float = 180.0
 
 
+## Signal
+signal on_collision_entered(instanceID: int)
 
 func _ready() -> void:
-	print("speed ", speed)
+	area_entered.connect(on_collision_with_something)
+	
 
+func on_collision_with_something(area: Area2D):
+	print("Je collide avec ", area)
+	on_collision_entered.emit(area.get_instance_id())
+	
 func _physics_process(delta: float) -> void:
 	
 	var direction: float = 0.0

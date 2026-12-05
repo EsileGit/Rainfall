@@ -19,9 +19,17 @@ centered = false
 unique_name_in_owner = true
 
 [node name="Character" parent="." unique_id=406016467 instance=ExtResource("4_3amdw")]
+unique_name_in_owner = true
 position = Vector2(814, 817)
 speed = 400.0
 margin = 100.0
 
-[node name="Area2D" parent="." unique_id=1732924041 instance=ExtResource("5_3amdw")]
+[node name="GoutteLente" parent="." unique_id=1732924041 instance=ExtResource("5_3amdw")]
 position = Vector2(504, 109)
+speed = 100.0
+
+[node name="GouttedeDroite" parent="." unique_id=1568085809 instance=ExtResource("5_3amdw")]
+position = Vector2(1036, 226)
+
+[node name="Area2D3" parent="." unique_id=27123072 instance=ExtResource("5_3amdw")]
+position = Vector2(532, 400)
