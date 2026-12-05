@@ -7,6 +7,9 @@ class_name Character
 ## Parameters
 @export var speed: float = 200.0
 
+
+
+
 func _ready() -> void:
 	print("speed ", speed)
 
@@ -19,4 +22,8 @@ func _physics_process(delta: float) -> void:
 		direction += 1.0
 		
 	position.x += direction * speed * delta
+	
+	if (!is_zero_approx(direction)):
+		sprite_2d.flip_h = (direction < 0)
+	
 		
