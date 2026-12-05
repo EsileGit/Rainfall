@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b4eu7ihtdpig4" path="res://Scene/hud.tscn" id="4_2wwxx"]
 [ext_resource type="PackedScene" uid="uid://cv08ekt2nau2m" path="res://Scene/character.tscn" id="4_3amdw"]
 [ext_resource type="PackedScene" uid="uid://bxe0cunt2sn0d" path="res://Scene/drop.tscn" id="5_3amdw"]
+[ext_resource type="Script" uid="uid://dhaahyv1fmart" path="res://Scripts/drop_spawner.gd" id="6_1xcnr"]
 
 [node name="Main" type="Node" unique_id=1177936137]
 script = ExtResource("1_r34rm")
@@ -34,3 +35,12 @@ position = Vector2(1036, 226)
 
 [node name="Area2D3" parent="." unique_id=27123072 instance=ExtResource("5_3amdw")]
 position = Vector2(532, 400)
+
+[node name="DropSpawner" type="Marker2D" parent="." unique_id=738273528]
+position = Vector2(859, 85)
+script = ExtResource("6_1xcnr")
+scene_to_spawn = ExtResource("5_3amdw")
+
+[node name="SpawnTimer" type="Timer" parent="DropSpawner" unique_id=2069451447]
+
+[connection signal="timeout" from="DropSpawner/SpawnTimer" to="DropSpawner" method="_on_spawn_timer_timeout"]
