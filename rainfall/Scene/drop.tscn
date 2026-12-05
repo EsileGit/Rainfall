@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bxe0cunt2sn0d"]
+
+[ext_resource type="Texture2D" uid="uid://dlx33aak47muj" path="res://Assets/Textures/RainDrop_Orange.png" id="1_fk77a"]
+[ext_resource type="Script" uid="uid://doaddbtb8mjvk" path="res://Scripts/drop.gd" id="1_wri3y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 59.03389
+
+[node name="Area2D" type="Area2D" unique_id=1732924041]
+script = ExtResource("1_wri3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=829112593]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540742607]
+texture = ExtResource("1_fk77a")
