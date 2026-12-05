@@ -27,6 +27,7 @@ margin = 100.0
 [node name="GoutteLente" parent="." unique_id=1732924041 instance=ExtResource("5_3amdw")]
 position = Vector2(504, 109)
 speed = 100.0
+score = 2000
 
 [node name="GouttedeDroite" parent="." unique_id=1568085809 instance=ExtResource("5_3amdw")]
 position = Vector2(1036, 226)
