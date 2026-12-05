@@ -10,8 +10,12 @@ extends Node
 var score:int = 0:
 	set(value):
 		score = value
-		update_hud()
-		
+		points_updated.emit(score)
+	
+## Signal
+signal points_updated(new_points)
+
+
 ## Functions
 func _ready() -> void:
 	# On parcourt tous les enfants de la scène pour connecter les signaux 
@@ -24,6 +28,8 @@ func _ready() -> void:
 	# Mettre à jour le HUD
 	update_hud()
 	
+	# Connecter le HUD au signal
+	points_updated.connect(hud.update_score)
 	
 func add_points(points_to_add: int):
 	# Le HUD devra se mettre à jour
