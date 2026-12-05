@@ -20,3 +20,4 @@ unique_name_in_owner = true
 [node name="Character" parent="." unique_id=406016467 instance=ExtResource("4_3amdw")]
 position = Vector2(814, 817)
 speed = 400.0
+margin = 100.0

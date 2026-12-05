@@ -6,7 +6,7 @@ class_name Character
 
 ## Parameters
 @export var speed: float = 200.0
-
+@export var margin: float = 180.0
 
 
 
@@ -23,7 +23,12 @@ func _physics_process(delta: float) -> void:
 		
 	position.x += direction * speed * delta
 	
-	if (!is_zero_approx(direction)):
+	var screen: Rect2 = get_viewport_rect()
+	
+	position.x = clampf(position.x, screen.position.x + margin, screen.end.x - margin)
+	
+	if (not is_zero_approx(direction)):
 		sprite_2d.flip_h = (direction < 0)
+		
 	
 		
