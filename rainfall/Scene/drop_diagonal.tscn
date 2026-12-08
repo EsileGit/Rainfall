@@ -9,6 +9,7 @@
 script = ExtResource("2_ixbjc")
 spread_angle = 24.0
 speed = 300.0
+margin = 51.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1540742607]
 texture = ExtResource("3_y0v80")

@@ -6,6 +6,7 @@ class_name Drop
 ## Parameters
 @export var speed: float = 200.0
 @export var score: int = 10
+@export var margin: float = 30.0
 
 ## Signal
 signal add_drop_points(score: int)

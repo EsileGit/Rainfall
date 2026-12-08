@@ -7,7 +7,6 @@ class_name DropSpawner
 ## A drop spawner is in charge of spawning Drops every x seconds
 ## Parameters
 @export var scenes_to_spawn: Array[PackedScene]
-@export var margin_drop: float = 30.0
 
 ## Signal 
 signal on_drop_created(new_drop: Drop)
@@ -34,7 +33,9 @@ func spawn_one_drop(scene_to_spawn: PackedScene):
 	# On ajoute la goutte dans la scène
 	add_child(new_drop)
 	
-	new_drop.global_position.x = randf_range(screen.position.x + margin_drop, screen.end.x - margin_drop)
+	var margin := new_drop.margin
+	print("Drop of type %s has margin %d" % [new_drop.get_class(), margin])
+	new_drop.global_position.x = randf_range(screen.position.x + margin, screen.end.x - margin)
 	
 	on_drop_created.emit(new_drop)
 

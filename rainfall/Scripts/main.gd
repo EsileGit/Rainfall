@@ -2,7 +2,7 @@ extends Node
 
 ## Main game script
 
-const MAX_LIFE: int = 3
+const MAX_LIFE: int = 30
 
 ## Scene elements
 @onready var hud: HUD = %HUD
@@ -60,6 +60,8 @@ func init_drop(drop_to_init: Drop):
 	character.on_collision_entered.connect(drop_to_init.on_being_catched)
 
 func on_drop_entered_death_zone(drop: Drop):
+	print("Here we can use the drop to apply malus points (for a new game mode for example) %s", drop)
+	
 	if (game_difficulty == GameTypes.GameDifficulty.InstaDeath):
 		trigger_game_over()
 	elif (game_difficulty == GameTypes.GameDifficulty.Life):

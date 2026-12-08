@@ -10,6 +10,7 @@ script = ExtResource("2_nn2y0")
 zigzag_max_angle = 53.0
 zigzag_duration = 2.0
 speed = 100.0
+margin = 500.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1540742607]
 texture = ExtResource("2_15e0d")
