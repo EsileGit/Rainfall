@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c0ev7fs3kkus7"]
+
+[ext_resource type="PackedScene" uid="uid://bxe0cunt2sn0d" path="res://Scene/drop.tscn" id="1_gov2b"]
+[ext_resource type="Texture2D" uid="uid://b8nceoj4h2k1h" path="res://Assets/Textures/RainDrop_Blue.png" id="2_15e0d"]
+[ext_resource type="Script" uid="uid://m5htqppldb2i" path="res://Scripts/drop_zigzag.gd" id="2_nn2y0"]
+
+[node name="Drop" unique_id=1732924041 instance=ExtResource("1_gov2b")]
+script = ExtResource("2_nn2y0")
+zigzag_max_angle = 53.0
+zigzag_duration = 2.0
+speed = 100.0
+
+[node name="Sprite2D" parent="." index="1" unique_id=1540742607]
+texture = ExtResource("2_15e0d")

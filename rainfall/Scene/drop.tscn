@@ -9,6 +9,7 @@ radius = 59.03389
 
 [node name="Drop" type="Area2D" unique_id=1732924041]
 script = ExtResource("1_wri3y")
+speed = 150.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=829112593]
 shape = SubResource("CircleShape2D_g4v7s")
