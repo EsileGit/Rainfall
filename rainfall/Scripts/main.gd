@@ -2,6 +2,8 @@ extends Node
 
 ## Main game script
 
+const MAX_LIFE: int = 3
+
 ## Scene elements
 @onready var hud: HUD = %HUD
 @onready var character: Character = %Character
@@ -13,9 +15,15 @@ var score:int = 0:
 	set(value):
 		score = value
 		points_updated.emit(score)
-	
+
+var life_nb: int = 3:
+	set = set_life
+				
 ## Signal
 signal points_updated(new_points)
+
+## PArameters
+@export var game_difficulty: GameTypes.GameDifficulty = GameTypes.GameDifficulty.Life
 
 
 ## Functions
@@ -38,6 +46,7 @@ func connect_callbacks():
 func start_game():
 	init_variables()
 	drop_spawner.start_spawning()
+	hud.update_display_from_game_difficulty(game_difficulty)
 	
 func add_points(points_to_add: int):
 	# Le HUD devra se mettre à jour
@@ -51,7 +60,13 @@ func init_drop(drop_to_init: Drop):
 	character.on_collision_entered.connect(drop_to_init.on_being_catched)
 
 func on_drop_entered_death_zone(drop: Drop):
-	trigger_game_over()
+	if (game_difficulty == GameTypes.GameDifficulty.InstaDeath):
+		trigger_game_over()
+	elif (game_difficulty == GameTypes.GameDifficulty.Life):
+		life_nb -= 1
+		if (life_nb == 0):
+			trigger_game_over()
+			
 	
 func trigger_game_over():
 	hud.on_game_over()
@@ -60,4 +75,11 @@ func trigger_game_over():
 	
 func init_variables():
 	score = 0
+	life_nb = MAX_LIFE
 	
+func set_life(value: int):
+	life_nb = value
+	if (hud):
+		hud.update_life(value, MAX_LIFE)
+	if (value <= 0):
+		trigger_game_over()
