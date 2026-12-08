@@ -4,6 +4,9 @@
 [ext_resource type="FontFile" uid="uid://cg8vr3b73tggs" path="res://Assets/Fonts/Chillax-Medium.otf" id="1_cevek"]
 [ext_resource type="AudioStream" uid="uid://cjjew23bx6hr0" path="res://Assets/Sound/close_003.ogg" id="3_fmoiy"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yf5fn"]
+bg_color = Color(0.59543395, 0.33219296, 0.10485778, 0.7372549)
+
 [node name="HUD" type="CanvasLayer" unique_id=1208208996]
 script = ExtResource("1_3quw2")
 
@@ -51,5 +54,95 @@ theme_override_fonts/font = ExtResource("1_cevek")
 theme_override_font_sizes/font_size = 70
 text = "Start"
 
+[node name="ButtonCredits" type="Button" parent="." unique_id=192792530]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = 72.0
+offset_right = 88.0
+offset_bottom = 173.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 70
+text = "Credits"
+
 [node name="GameOverAudio" type="AudioStreamPlayer" parent="." unique_id=1765441312]
 stream = ExtResource("3_fmoiy")
+
+[node name="PanelCredits" type="Panel" parent="." unique_id=778112408]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 163.0
+offset_top = -252.0
+offset_right = 726.0
+offset_bottom = 258.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_yf5fn")
+
+[node name="LabelTitle" type="Label" parent="PanelCredits" unique_id=448175521]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -276.5
+offset_right = 278.5
+offset_bottom = 84.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 50
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Label_0" type="Label" parent="PanelCredits" unique_id=64298921]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = -118.0
+offset_right = 394.0
+offset_bottom = -76.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Background: Ironthunder"
+
+[node name="Label_1" type="Label" parent="PanelCredits" unique_id=593278374]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 31.0
+offset_top = -29.0
+offset_right = 398.0
+offset_bottom = 13.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Sounds: Kenney"
+
+[node name="Label_2" type="Label" parent="PanelCredits" unique_id=1213000321]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 27.0
+offset_top = 32.0
+offset_right = 394.0
+offset_bottom = 74.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Font: ITF Free Font License (FFL)"
+
+[connection signal="pressed" from="ButtonCredits" to="." method="_on_button_credits_pressed"]
