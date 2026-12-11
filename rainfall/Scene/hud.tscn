@@ -37,24 +37,7 @@ theme_override_fonts/font = ExtResource("1_cevek")
 theme_override_font_sizes/font_size = 50
 text = "Vies: 3"
 
-[node name="ButtonStart" type="Button" parent="." unique_id=1338429209]
-unique_name_in_owner = true
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -91.5
-offset_top = -50.5
-offset_right = 91.5
-offset_bottom = 50.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("1_cevek")
-theme_override_font_sizes/font_size = 70
-text = "Start"
-
-[node name="ButtonCredits" type="Button" parent="." unique_id=192792530]
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=1590324871]
 unique_name_in_owner = true
 anchors_preset = 8
 anchor_left = 0.5
@@ -62,11 +45,30 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -95.0
-offset_top = 72.0
-offset_right = 88.0
+offset_top = -50.5
+offset_right = 95.0
 offset_bottom = 173.0
 grow_horizontal = 2
-grow_vertical = 2
+theme_override_constants/separation = 22
+
+[node name="ButtonStart" type="Button" parent="MenuButtons" unique_id=1338429209]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 70
+text = "Start"
+
+[node name="ButtonParameters" type="Button" parent="MenuButtons" unique_id=1544738221]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_cevek")
+theme_override_font_sizes/font_size = 70
+text = "Parameters"
+
+[node name="ButtonCredits" type="Button" parent="MenuButtons" unique_id=192792530]
+unique_name_in_owner = true
+layout_mode = 2
 theme_override_fonts/font = ExtResource("1_cevek")
 theme_override_font_sizes/font_size = 70
 text = "Credits"
@@ -145,4 +147,5 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 30
 text = "Font: ITF Free Font License (FFL)"
 
-[connection signal="pressed" from="ButtonCredits" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="MenuButtons/ButtonParameters" to="." method="_on_button_credits_pressed"]
+[connection signal="pressed" from="MenuButtons/ButtonCredits" to="." method="_on_button_credits_pressed"]
